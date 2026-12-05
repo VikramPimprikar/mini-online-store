@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "name": "Adjustable Dumbbells",
+    "description": "Space-saving adjustable dumbbells for strength training at home or in the gym.",
+    "price": 2499,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80",
+    "stock": 15
+  },
+  {
+    "id": 2,
+    "name": "Kettlebell",
+    "description": "A sturdy kettlebell for strength, balance, conditioning and full-body workouts.",
+    "price": 1499,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",
+    "stock": 12
+  },
+  {
+    "id": 3,
+    "name": "Resistance Bands Set",
+    "description": "A versatile resistance band set for stretching, strength training and warm-ups.",
+    "price": 599,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1599058917212-d750089bc07b?auto=format&fit=crop&w=800&q=80",
+    "stock": 25
+  },
+  {
+    "id": 4,
+    "name": "Skipping Rope",
+    "description": "A lightweight skipping rope for cardio workouts and endurance training.",
+    "price": 349,
+    "category": "Fitness Accessories",
+    "image": "https://images.unsplash.com/photo-1434596922112-19c563067271?auto=format&fit=crop&w=800&q=80",
+    "stock": 30
+  },
+  {
+    "id": 5,
+    "name": "Gym Gloves",
+    "description": "Comfortable workout gloves designed for a secure grip during lifting sessions.",
+    "price": 499,
+    "category": "Fitness Accessories",
+    "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80",
+    "stock": 20
+  },
+  {
+    "id": 6,
+    "name": "Sports Water Bottle",
+    "description": "A reusable hydration bottle for gym sessions, sports practice and outdoor activities.",
+    "price": 399,
+    "category": "Fitness Accessories",
+    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    "stock": 35
+  },
+  {
+    "id": 7,
+    "name": "Yoga Mat",
+    "description": "A cushioned, non-slip mat for yoga, stretching, Pilates and floor exercises.",
+    "price": 899,
+    "category": "Yoga & Recovery",
+    "image": "https://images.unsplash.com/photo-1506629905607-d9a6ec7d6e83?auto=format&fit=crop&w=800&q=80",
+    "stock": 18
+  },
+  {
+    "id": 8,
+    "name": "Foam Roller",
+    "description": "A textured roller for post-workout recovery, mobility and muscle relaxation.",
+    "price": 699,
+    "category": "Yoga & Recovery",
+    "image": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+    "stock": 14
+  },
+  {
+    "id": 9,
+    "name": "Yoga Blocks Set",
+    "description": "Lightweight support blocks to improve stability and alignment during yoga.",
+    "price": 449,
+    "category": "Yoga & Recovery",
+    "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80",
+    "stock": 16
+  },
+  {
+    "id": 10,
+    "name": "Football",
+    "description": "A durable football for recreational matches, drills and regular practice.",
+    "price": 799,
+    "category": "Sports Gear",
+    "image": "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0e6e?auto=format&fit=crop&w=800&q=80",
+    "stock": 20
+  },
+  {
+    "id": 11,
+    "name": "Basketball",
+    "description": "A textured basketball for shooting practice, training and casual games.",
+    "price": 999,
+    "category": "Sports Gear",
+    "image": "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80",
+    "stock": 12
+  },
+  {
+    "id": 12,
+    "name": "Badminton Racket",
+    "description": "A lightweight racket for beginners, recreational players and practice sessions.",
+    "price": 1199,
+    "category": "Sports Gear",
+    "image": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80",
+    "stock": 10
+  },
+  {
+    "id": 13,
+    "name": "Olympic Barbell",
+    "description": "A sturdy training bar for compound lifts, squats, deadlifts and bench presses.",
+    "price": 3499,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80",
+    "stock": 8
+  },
+  {
+    "id": 14,
+    "name": "Weight Bench",
+    "description": "A workout bench designed for dumbbell presses, core exercises and strength routines.",
+    "price": 4299,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=800&q=80",
+    "stock": 7
+  },
+  {
+    "id": 15,
+    "name": "Pull-Up Bar",
+    "description": "A compact training bar for upper-body workouts and bodyweight exercises.",
+    "price": 1799,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=800&q=80",
+    "stock": 11
+  },
+  {
+    "id": 16,
+    "name": "Weight Plates Set",
+    "description": "Versatile weight plates for progressive resistance training and home gyms.",
+    "price": 2999,
+    "category": "Gym Equipment",
+    "image": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80",
+    "stock": 9
+  },
+  {
+    "id": 17,
+    "name": "Lifting Belt",
+    "description": "A supportive training belt for heavy lifting sessions and strength workouts.",
+    "price": 899,
+    "category": "Fitness Accessories",
+    "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80",
+    "stock": 14
+  },
+  {
+    "id": 18,
+    "name": "Shaker Bottle",
+    "description": "A portable mixing bottle for protein shakes and pre-workout drinks.",
+    "price": 299,
+    "category": "Fitness Accessories",
+    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    "stock": 40
+  },
+  {
+    "id": 19,
+    "name": "Fitness Tracker",
+    "description": "A wearable activity tracker concept for monitoring daily movement and workout progress.",
+    "price": 1999,
+    "category": "Fitness Accessories",
+    "image": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=800&q=80",
+    "stock": 10
+  },
+  {
+    "id": 20,
+    "name": "Massage Gun",
+    "description": "A handheld recovery device designed for targeted massage after exercise.",
+    "price": 2499,
+    "category": "Yoga & Recovery",
+    "image": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+    "stock": 8
+  },
+  {
+    "id": 21,
+    "name": "Exercise Ball",
+    "description": "An inflatable fitness ball for core stability, balance and stretching exercises.",
+    "price": 799,
+    "category": "Yoga & Recovery",
+    "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80",
+    "stock": 13
+  },
+  {
+    "id": 22,
+    "name": "Tennis Racket",
+    "description": "A lightweight racket for recreational tennis, drills and practice matches.",
+    "price": 1599,
+    "category": "Sports Gear",
+    "image": "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80",
+    "stock": 9
+  },
+  {
+    "id": 23,
+    "name": "Volleyball",
+    "description": "A versatile volleyball for indoor games, outdoor matches and training.",
+    "price": 699,
+    "category": "Sports Gear",
+    "image": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80",
+    "stock": 15
+  },
+  {
+    "id": 24,
+    "name": "Sports Training Cones",
+    "description": "A set of training cones for agility drills, footwork and speed practice.",
+    "price": 349,
+    "category": "Sports Gear",
+    "image": "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=800&q=80",
+    "stock": 25
+  }
+]
