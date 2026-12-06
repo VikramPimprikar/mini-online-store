@@ -8,7 +8,9 @@ type ProductCardProps = {
 };
 
 function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
+  const { cartItems, addToCart } = useCart();
+  const itemInCart = cartItems.find((item) => item.product.id === product.id);
+  const isMaxStock = itemInCart ? itemInCart.quantity >= product.stock : false;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-md">
@@ -49,12 +51,22 @@ function ProductCard({ product }: ProductCardProps) {
       <div className="px-5 pb-5">
         <button
           type="button"
-          disabled={product.stock <= 0}
+          disabled={product.stock <= 0 || isMaxStock}
           onClick={() => addToCart(product)}
           className="w-full rounded-lg bg-lime-400 px-4 py-3 font-semibold text-slate-950 hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          {product.stock <= 0 ? "Out of Stock" : "Add to Cart"}
+          {product.stock <= 0
+            ? "Out of Stock"
+            : isMaxStock
+              ? "Max Stock in Cart"
+              : "Add to Cart"}
         </button>
+
+        {itemInCart && (
+          <p className="mt-2 text-center text-xs font-medium text-lime-700">
+            In cart: {itemInCart.quantity}
+          </p>
+        )}
       </div>
     </div>
   );

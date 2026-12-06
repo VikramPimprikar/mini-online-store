@@ -4,7 +4,13 @@ import cors from "cors";
 import dotenv from "dotenv";
 import productsData from "./data/products.json";
 import { Product } from "./types";
-import {registerUser, loginUser} from "./auth";
+import {
+  registerUser,
+  loginUser,
+  verifyAuthToken,
+  getUserById,
+  updateUserProfile,
+} from "./auth";
 
 // Load environment variables from .env
 dotenv.config();
@@ -111,7 +117,62 @@ app.post("/api/auth/signin", async (req, res) => {
   res.json(result);
 });
 
+app.get("/api/profile", (req, res) => {
+  const decoded = verifyAuthToken(req.headers.authorization);
 
+  if (!decoded) {
+    res.status(401).json({ message: "Please sign in to view your profile." });
+    return;
+  }
+
+  const user = getUserById(decoded.id);
+
+  if (!user) {
+    res.status(404).json({ message: "User not found." });
+    return;
+  }
+
+  res.json({ user });
+});
+
+app.put("/api/profile", (req, res) => {
+  const decoded = verifyAuthToken(req.headers.authorization);
+
+  if (!decoded) {
+    res.status(401).json({ message: "Please sign in to update your profile." });
+    return;
+  }
+
+  const { name, email, phone = "", address = "" } = req.body ?? {};
+
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof phone !== "string" ||
+    typeof address !== "string" ||
+    !name.trim() ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+  ) {
+    res.status(400).json({
+      message: "Please enter a valid full name and email address.",
+    });
+    return;
+  }
+
+  const result = updateUserProfile(decoded.id, {
+    name,
+    email,
+    phone,
+    address,
+  });
+
+  if ("error" in result) {
+    res.status(result.status ?? 400).json({ message: result.error });
+    return;
+  }
+
+  res.json(result);
+});
 
 // Start the server
 app.listen(PORT, () => {

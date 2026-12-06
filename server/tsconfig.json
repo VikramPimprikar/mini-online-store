@@ -6,8 +6,9 @@
     "moduleResolution": "Node",
     "strict": true,
     "esModuleInterop": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "outDir": "dist"
   },
-  "include": ["index.ts", "types.ts"]
+  "include": ["index.ts", "auth.ts", "types.ts"]
 }

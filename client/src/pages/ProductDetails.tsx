@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProductById } from "../api";
+import { useCart } from "../CartContext";
 import type { Product } from "../types";
 import ProductImage from "../components/ProductImage";
 
 function ProductDetails() {
   const { id } = useParams();
+  const { cartItems, addToCart } = useCart();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -41,6 +43,9 @@ function ProductDetails() {
       </div>
     );
   }
+
+  const itemInCart = cartItems.find((item) => item.product.id === product.id);
+  const isMaxStock = itemInCart ? itemInCart.quantity >= product.stock : false;
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
@@ -79,6 +84,30 @@ function ProductDetails() {
           <p className="mt-3 text-sm text-slate-600">
             Available stock: {product.stock}
           </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              disabled={product.stock <= 0 || isMaxStock}
+              onClick={() => addToCart(product)}
+              className="rounded-lg bg-lime-400 px-6 py-3 font-semibold text-slate-950 hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              {product.stock <= 0
+                ? "Out of Stock"
+                : isMaxStock
+                  ? "Max Stock in Cart"
+                  : "Add to Cart"}
+            </button>
+
+            {itemInCart && (
+              <Link
+                to="/cart"
+                className="text-sm font-semibold text-lime-700 hover:underline"
+              >
+                {itemInCart.quantity} in cart — View Cart →
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </main>

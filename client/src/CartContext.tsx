@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useContext,
@@ -19,6 +18,7 @@ type CartContextType = {
   removeFromCart: (productId: number) => void;
   updateQuantity: (productId: number, quantity: number) => void;
   clearCart: () => void;
+  cartCount: number;
   cartTotal: number;
 };
 
@@ -28,7 +28,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
       const savedCart = localStorage.getItem("nova-fit-cart");
-      return savedCart ? JSON.parse(savedCart) : [];
+      if (!savedCart) return [];
+      const parsed = JSON.parse(savedCart);
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -87,6 +89,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCartItems([]);
   }
 
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   const cartTotal = cartItems.reduce(
     (total, item) => total + item.product.price * item.quantity,
     0
@@ -100,6 +107,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         removeFromCart,
         updateQuantity,
         clearCart,
+        cartCount,
         cartTotal,
       }}
     >

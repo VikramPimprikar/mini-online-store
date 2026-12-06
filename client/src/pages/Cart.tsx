@@ -4,11 +4,7 @@ import { useCart } from "../CartContext";
 import ProductImage from "../components/ProductImage";
 
 function Cart() {
-  const { cartItems, removeFromCart, updateQuantity, cartTotal } = useCart();
-
-  const itemCount = cartItems.reduce(
-    (total, item) => total + item.quantity, 0
-  );
+  const { cartItems, removeFromCart, updateQuantity, cartCount, cartTotal } = useCart();
 
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-8">
@@ -33,27 +29,34 @@ function Cart() {
           <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
             <section className="rounded-xl border bg-white p-5">
               <p className="mb-4 text-sm text-slate-500">
-                {itemCount} item(s) in your cart
+                {cartCount} {cartCount === 1 ? "item" : "items"} in your cart
               </p>
 
               {cartItems.map((item) => (
                 <div key={item.product.id} className="flex flex-wrap gap-4 border-t py-5">
-                  <ProductImage
-                    image={item.product.image}
-                    name={item.product.name}
-                    className="h-24 w-24 rounded-lg"
-                  />
+                  <Link to={`/products/${item.product.id}`}>
+                    <ProductImage
+                      image={item.product.image}
+                      name={item.product.name}
+                      className="h-24 w-24 rounded-lg"
+                    />
+                  </Link>
 
                   <div className="min-w-0 flex-1">
-                    <h2 className="font-semibold text-slate-900">
+                    <Link
+                      to={`/products/${item.product.id}`}
+                      className="font-semibold text-slate-900 hover:text-lime-700"
+                    >
                       {item.product.name}
-                    </h2>
+                    </Link>
                     <p className="mt-1 text-sm text-slate-500">
                       ₹{item.product.price.toLocaleString("en-IN")} each
                     </p>
 
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${item.product.name}`}
                         disabled={item.quantity <= 1}
                         onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                         className="rounded border px-3 py-1 disabled:opacity-40"
@@ -62,6 +65,8 @@ function Cart() {
                       </button>
                       <span>{item.quantity}</span>
                       <button
+                        type="button"
+                        aria-label={`Increase quantity of ${item.product.name}`}
                         disabled={item.quantity >= item.product.stock}
                         onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                         className="rounded border px-3 py-1 disabled:opacity-40"
@@ -69,6 +74,7 @@ function Cart() {
                         +
                       </button>
                       <button
+                        type="button"
                         onClick={() => removeFromCart(item.product.id)}
                         className="text-sm font-medium text-red-600 hover:underline"
                       >
@@ -77,9 +83,12 @@ function Cart() {
                     </div>
                   </div>
 
-                  <p className="font-bold">
-                    ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
-                  </p>
+                  <div className="text-right">
+                    <p className="text-xs text-slate-500">Subtotal</p>
+                    <p className="font-bold">
+                      ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
+                    </p>
+                  </div>
                 </div>
               ))}
             </section>
@@ -88,12 +97,12 @@ function Cart() {
               <h2 className="text-xl font-bold">Order Summary</h2>
 
               <div className="mt-5 flex justify-between text-slate-600">
-                <span>Items ({itemCount})</span>
+                <span>Items ({cartCount})</span>
                 <span>₹{cartTotal.toLocaleString("en-IN")}</span>
               </div>
 
               <div className="mt-4 flex justify-between border-t pt-4 text-lg font-bold">
-                <span>Subtotal</span>
+                <span>Total</span>
                 <span>₹{cartTotal.toLocaleString("en-IN")}</span>
               </div>
 
