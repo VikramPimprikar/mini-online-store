@@ -21,10 +21,17 @@ const app = express();
 // Read the port from .env
 const PORT = process.env.PORT || 4000;
 
-// Allow requests from our React frontend
+// Only these frontends may call the API:
+// - the deployed site from CLIENT_URL (e.g. https://mini-online-store-chi.vercel.app)
+// - the local Vite dev server
+// Trailing slashes are removed because browsers send the origin without one.
+const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173"]
+  .filter((origin): origin is string => Boolean(origin))
+  .map((origin) => origin.trim().replace(/\/+$/, ""));
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: allowedOrigins,
   })
 );
 

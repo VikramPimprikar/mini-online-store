@@ -1,40 +1,31 @@
 import type { Product, UserProfile } from "./types";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+// Backend URL: set VITE_API_URL in client/.env (local) or in Vercel (production).
+export const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://mini-online-store-sbtt.onrender.com"
+).replace(/\/+$/, "");
 
 export async function getProducts(): Promise<Product[]> {
   const response = await fetch(`${API_URL}/api/products`);
-
-  if (!response.ok) {
-    throw new Error("Failed to load products");
-  }
-
+  if (!response.ok) throw new Error("Failed to load products");
   return response.json();
 }
 
 export async function getProductById(id: string): Promise<Product> {
   const response = await fetch(`${API_URL}/api/products/${id}`);
-
-  if (!response.ok) {
-    throw new Error("Product not found");
-  }
-
+  if (!response.ok) throw new Error("Product not found");
   return response.json();
 }
 
 export async function getProfile(token: string): Promise<UserProfile> {
   const response = await fetch(`${API_URL}/api/profile`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { Authorization: `Bearer ${token}` },
   });
 
   const data = await response.json();
-
   if (!response.ok) {
-    const error = new Error(data.message || "Failed to load profile.") as Error & {
-      status?: number;
-    };
+    const error = new Error(data.message || "Failed to load profile.") as Error & { status?: number };
     error.status = response.status;
     throw error;
   }
@@ -56,11 +47,8 @@ export async function updateProfile(
   });
 
   const data = await response.json();
-
   if (!response.ok) {
-    const error = new Error(data.message || "Failed to update profile.") as Error & {
-      status?: number;
-    };
+    const error = new Error(data.message || "Failed to update profile.") as Error & { status?: number };
     error.status = response.status;
     throw error;
   }

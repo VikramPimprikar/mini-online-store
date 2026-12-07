@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { Product } from "../types";
 import { useCart } from "../CartContext";
 import { useWishlist } from "../WishlistContext";
+import { getProducts } from "../api";
 
 function Products() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -18,8 +19,7 @@ function Products() {
   const { toggleWishlist, isWishlisted } = useWishlist();
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/products")
-      .then(r => { if (!r.ok) throw Error(); return r.json(); })
+    getProducts()
       .then((data: Product[]) => setProducts(data))
       .catch(() => setError("Unable to load products."))
       .finally(() => setLoading(false));
