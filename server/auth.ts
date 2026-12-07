@@ -1,85 +1,82 @@
-import fs from "fs";
-import path from "path";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { getPool } from "./db";
 
-export type User = {
+export type PublicUser = {
   id: number;
   name: string;
   email: string;
-  password: string;
-  phone?: string;
-  address?: string;
-};
-
-export type PublicUser = Omit<User, "password"> & {
   phone: string;
   address: string;
 };
 
-const USERS_FILE = path.join(__dirname, "data", "users.json");
+type UserRow = {
+  id: string; // BIGINT comes back from pg as a string
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+};
+
+// Never select password_hash here: these columns are safe to send to the client.
+const PUBLIC_COLUMNS = "id, name, email, phone, address";
+const DUPLICATE_EMAIL = "An account with this email already exists.";
+
 const getJwtSecret = () =>
   process.env.JWT_SECRET || "development-secret-change-me";
 
-function readUsers(): User[] {
-  try {
-    const data = fs.readFileSync(USERS_FILE, "utf-8");
-    const users: unknown = JSON.parse(data);
-    return Array.isArray(users) ? users as User[] : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveUsers(users: User[]) {
-  fs.mkdirSync(path.dirname(USERS_FILE), { recursive: true });
-  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), "utf-8");
-}
-
-function toPublicUser(user: User): PublicUser {
-  const { password, ...publicUser } = user;
+function toPublicUser(row: UserRow): PublicUser {
   return {
-    ...publicUser,
-    phone: user.phone || "",
-    address: user.address || "",
+    id: Number(row.id),
+    name: row.name,
+    email: row.email,
+    phone: row.phone || "",
+    address: row.address || "",
   };
+}
+
+// PostgreSQL error 23505 = unique constraint violation (email already taken).
+function isUniqueViolation(err: unknown) {
+  return typeof err === "object" && err !== null && (err as { code?: string }).code === "23505";
 }
 
 export async function registerUser(name: string, email: string, password: string) {
-  const users = readUsers();
   email = email.trim().toLowerCase();
+  const passwordHash = await bcrypt.hash(password, 10);
 
-  if (users.some(user => user.email === email))
-    return { error: "An account with this email already exists." };
-
-  const user: User = {
-    id: Date.now(),
-    name: name.trim(),
-    email,
-    password: await bcrypt.hash(password, 10),
-    phone: "",
-    address: "",
-  };
-
-  users.push(user);
-  saveUsers(users);
-  return { user: toPublicUser(user) };
+  try {
+    const { rows } = await getPool().query<UserRow>(
+      `INSERT INTO users (name, email, password_hash)
+       VALUES ($1, $2, $3)
+       RETURNING ${PUBLIC_COLUMNS}`,
+      [name.trim(), email, passwordHash]
+    );
+    return { user: toPublicUser(rows[0]) };
+  } catch (err) {
+    if (isUniqueViolation(err)) return { error: DUPLICATE_EMAIL };
+    throw err;
+  }
 }
 
 export async function loginUser(email: string, password: string) {
   email = email.trim().toLowerCase();
-  const user = readUsers().find(user => user.email === email);
+  const { rows } = await getPool().query<UserRow & { password_hash: string }>(
+    `SELECT ${PUBLIC_COLUMNS}, password_hash FROM users WHERE email = $1`,
+    [email]
+  );
+  const row = rows[0];
 
-  if (!user || !(await bcrypt.compare(password, user.password)))
+  if (!row || !(await bcrypt.compare(password, row.password_hash)))
     return { error: "Invalid email or password." };
 
+  const user = toPublicUser(row);
   const token = jwt.sign(
     { id: user.id, email: user.email },
     getJwtSecret(),
     { expiresIn: "1d" }
   );
 
-  return { token, user: toPublicUser(user) };
+  return { token, user };
 }
 
 export function verifyAuthToken(authHeader?: string): { id: number; email: string } | null {
@@ -99,32 +96,33 @@ export function verifyAuthToken(authHeader?: string): { id: number; email: strin
   }
 }
 
-export function getUserById(userId: number): PublicUser | null {
-  const user = readUsers().find(user => user.id === userId);
-  return user ? toPublicUser(user) : null;
+export async function getUserById(userId: number): Promise<PublicUser | null> {
+  const { rows } = await getPool().query<UserRow>(
+    `SELECT ${PUBLIC_COLUMNS} FROM users WHERE id = $1`,
+    [userId]
+  );
+  return rows[0] ? toPublicUser(rows[0]) : null;
 }
 
-export function updateUserProfile(
+export async function updateUserProfile(
   userId: number,
   updates: { name: string; email: string; phone: string; address: string }
 ) {
-  const users = readUsers();
-  const index = users.findIndex(user => user.id === userId);
-
-  if (index === -1) return { error: "User not found.", status: 404 as const };
-
   const email = updates.email.trim().toLowerCase();
-  if (users.some(user => user.id !== userId && user.email === email))
-    return { error: "An account with this email already exists.", status: 409 as const };
 
-  users[index] = {
-    ...users[index],
-    name: updates.name.trim(),
-    email,
-    phone: updates.phone.trim(),
-    address: updates.address.trim(),
-  };
+  try {
+    const { rows } = await getPool().query<UserRow>(
+      `UPDATE users
+       SET name = $1, email = $2, phone = $3, address = $4
+       WHERE id = $5
+       RETURNING ${PUBLIC_COLUMNS}`,
+      [updates.name.trim(), email, updates.phone.trim(), updates.address.trim(), userId]
+    );
 
-  saveUsers(users);
-  return { user: toPublicUser(users[index]) };
+    if (!rows[0]) return { error: "User not found.", status: 404 as const };
+    return { user: toPublicUser(rows[0]) };
+  } catch (err) {
+    if (isUniqueViolation(err)) return { error: DUPLICATE_EMAIL, status: 409 as const };
+    throw err;
+  }
 }

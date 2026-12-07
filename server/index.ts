@@ -11,6 +11,7 @@ import {
   getUserById,
   updateUserProfile,
 } from "./auth";
+import { initDb } from "./db";
 
 // Load environment variables from .env
 dotenv.config();
@@ -124,7 +125,7 @@ app.post("/api/auth/signin", async (req, res) => {
   res.json(result);
 });
 
-app.get("/api/profile", (req, res) => {
+app.get("/api/profile", async (req, res) => {
   const decoded = verifyAuthToken(req.headers.authorization);
 
   if (!decoded) {
@@ -132,7 +133,7 @@ app.get("/api/profile", (req, res) => {
     return;
   }
 
-  const user = getUserById(decoded.id);
+  const user = await getUserById(decoded.id);
 
   if (!user) {
     res.status(404).json({ message: "User not found." });
@@ -142,7 +143,7 @@ app.get("/api/profile", (req, res) => {
   res.json({ user });
 });
 
-app.put("/api/profile", (req, res) => {
+app.put("/api/profile", async (req, res) => {
   const decoded = verifyAuthToken(req.headers.authorization);
 
   if (!decoded) {
@@ -166,7 +167,7 @@ app.put("/api/profile", (req, res) => {
     return;
   }
 
-  const result = updateUserProfile(decoded.id, {
+  const result = await updateUserProfile(decoded.id, {
     name,
     email,
     phone,
@@ -181,7 +182,20 @@ app.put("/api/profile", (req, res) => {
   res.json(result);
 });
 
-// Start the server
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+// Unexpected errors (e.g. database unreachable): log the full error, reply with JSON
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error(err);
+  res.status(500).json({ message: "Something went wrong on the server. Please try again." });
 });
+
+// Create the users table if needed, then start the server
+initDb()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Failed to connect to the database:", err);
+    process.exit(1);
+  });

@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "outDir": "dist"
   },
-  "include": ["index.ts", "auth.ts", "types.ts"]
+  "include": ["index.ts", "auth.ts", "db.ts", "types.ts"]
 }
