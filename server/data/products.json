@@ -1,3 +1,4 @@
+
 [
   {
     "id": 1,
@@ -5,7 +6,7 @@
     "description": "Space-saving adjustable dumbbells for strength training at home or in the gym.",
     "price": 2499,
     "category": "Gym Equipment",
-    "image": "https://nuoathletics.com/cdn/shop/files/NUOBELL_550_classic_4.jpg?v=1700159914&width=800",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Hantel.jpg",
     "stock": 15
   },
   {
@@ -14,7 +15,7 @@
     "description": "A sturdy kettlebell for strength, balance, conditioning and full-body workouts.",
     "price": 1499,
     "category": "Gym Equipment",
-    "image": "https://corestrengthequipment.co.uk/cdn/shop/files/PANA0153-Enhanced-NR.jpg?v=1767710603&width=800",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Kettlebell_truebalance_romeike.jpg/960px-Kettlebell_truebalance_romeike.jpg",
     "stock": 12
   },
   {
@@ -23,7 +24,7 @@
     "description": "A versatile resistance band set for stretching, strength training and warm-ups.",
     "price": 599,
     "category": "Gym Equipment",
-    "image": "https://rehabshoppen.se/cdn/shop/files/motstandsband_1.jpg?v=1739962220&width=810",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Strength_band.png/960px-Strength_band.png",
     "stock": 25
   },
   {
@@ -32,7 +33,7 @@
     "description": "A lightweight skipping rope for cardio workouts and endurance training.",
     "price": 349,
     "category": "Fitness Accessories",
-    "image": "https://image.made-in-china.com/2f0j00FQBbStRlbyzi/Hot-Selling-Home-Fitness-Equipment-Speed-Skipping-Adjustable-Lightweight-Jump-Rope.webp",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ghanaian_kid_%28skipping_rope%29_02.jpg/960px-Ghanaian_kid_%28skipping_rope%29_02.jpg",
     "stock": 30
   },
   {
@@ -41,7 +42,7 @@
     "description": "Comfortable workout gloves designed for a secure grip during lifting sessions.",
     "price": 499,
     "category": "Fitness Accessories",
-    "image": "https://schiek.com/cdn/shop/files/Model-540-Lifting-Gloves-with-Wrist-Wraps-Schiek-Sports-54941122.jpg?v=1711342737&width=800",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2026-09-16_Gymbeam-Trainingshandschuhe_HOF4921_RAW-Export.png/960px-2026-09-16_Gymbeam-Trainingshandschuhe_HOF4921_RAW-Export.png",
     "stock": 20
   },
   {
@@ -50,7 +51,7 @@
     "description": "A reusable hydration bottle for gym sessions, sports practice and outdoor activities.",
     "price": 399,
     "category": "Fitness Accessories",
-    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Sports_cap_%28bottle%29_-_closed.jpg",
     "stock": 35
   },
   {
@@ -59,7 +60,7 @@
     "description": "A cushioned, non-slip mat for yoga, stretching, Pilates and floor exercises.",
     "price": 899,
     "category": "Yoga & Recovery",
-    "image": "https://www.gaiam.com/cdn/shop/products/05-64061_6MM-GAIAM-ESSENTIALS-YOGA-MAT-TEAL_C_600x.jpg?v=1668557105",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Yoga_mat.jpg/960px-Yoga_mat.jpg",
     "stock": 18
   },
   {
@@ -68,7 +69,7 @@
     "description": "A textured roller for post-workout recovery, mobility and muscle relaxation.",
     "price": 699,
     "category": "Yoga & Recovery",
-    "image": "https://uk.dfyne.com/cdn/shop/files/BlackRoller_f06f7af2-7c19-418f-9a76-c5b689523136.jpg?v=1742395595&width=800",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hartschaumrolle.jpg/960px-Hartschaumrolle.jpg",
     "stock": 14
   },
   {
@@ -77,7 +78,7 @@
     "description": "Lightweight support blocks to improve stability and alignment during yoga.",
     "price": 449,
     "category": "Yoga & Recovery",
-    "image": "https://m.media-amazon.com/images/I/61iMXcdFasL._AC_SL1280_.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Cork_yoga_blocks.jpg/960px-Cork_yoga_blocks.jpg",
     "stock": 16
   },
   {
@@ -95,7 +96,7 @@
     "description": "A textured basketball for shooting practice, training and casual games.",
     "price": 999,
     "category": "Sports Gear",
-    "image": "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Basketball_%28Ball%29.jpg",
     "stock": 12
   },
   {
@@ -104,7 +105,7 @@
     "description": "A lightweight racket for beginners, recreational players and practice sessions.",
     "price": 1199,
     "category": "Sports Gear",
-    "image": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Badminton_racket.jpg/960px-Badminton_racket.jpg",
     "stock": 10
   },
   {
@@ -122,7 +123,7 @@
     "description": "A workout bench designed for dumbbell presses, core exercises and strength routines.",
     "price": 4299,
     "category": "Gym Equipment",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Weight_benches.webp/960px-Weight_benches.webp",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Weight_Bench_set.jpg/960px-Weight_Bench_set.jpg",
     "stock": 7
   },
   {
@@ -140,7 +141,7 @@
     "description": "Versatile weight plates for progressive resistance training and home gyms.",
     "price": 2999,
     "category": "Gym Equipment",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Weight_plates_in_gym_20180112.jpg/960px-Weight_plates_in_gym_20180112.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Weight_plates.jpg/960px-Weight_plates.jpg",
     "stock": 9
   },
   {
@@ -149,7 +150,7 @@
     "description": "A supportive training belt for heavy lifting sessions and strength workouts.",
     "price": 899,
     "category": "Fitness Accessories",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/LiftingBeltBrown.png/960px-LiftingBeltBrown.png",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/LiftingBelt.JPG",
     "stock": 14
   },
   {
@@ -158,7 +159,7 @@
     "description": "A portable mixing bottle for protein shakes and pre-workout drinks.",
     "price": 299,
     "category": "Fitness Accessories",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Woman_measures_protein_powder_into_a_shaker_cup_in_a_kitchen_setting_while_preparing_for_a_workout.jpg/960px-Woman_measures_protein_powder_into_a_shaker_cup_in_a_kitchen_setting_while_preparing_for_a_workout.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Osaka_protein_shaker.jpg",
     "stock": 40
   },
   {
@@ -167,7 +168,7 @@
     "description": "A wearable activity tracker concept for monitoring daily movement and workout progress.",
     "price": 1999,
     "category": "Fitness Accessories",
-    "image": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=800&q=80",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Fitbit_Alta_HR.jpg/960px-Fitbit_Alta_HR.jpg",
     "stock": 10
   },
   {
@@ -176,7 +177,7 @@
     "description": "A handheld recovery device designed for targeted massage after exercise.",
     "price": 2499,
     "category": "Yoga & Recovery",
-    "image": "https://www.monsterzeug.de/thumbnail/27/f0/e8/1700135563/massagepistole-64a30b_1920x1920.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Theragun_%2851818229810%29.jpg/960px-Theragun_%2851818229810%29.jpg",
     "stock": 8
   },
   {
@@ -185,7 +186,7 @@
     "description": "An inflatable fitness ball for core stability, balance and stretching exercises.",
     "price": 799,
     "category": "Yoga & Recovery",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Girl_exercising_doing_stability_ball_dumbbell_chest_press.jpg/960px-Girl_exercising_doing_stability_ball_dumbbell_chest_press.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Exercise_ball.jpg",
     "stock": 13
   },
   {
@@ -194,7 +195,7 @@
     "description": "A lightweight racket for recreational tennis, drills and practice matches.",
     "price": 1599,
     "category": "Sports Gear",
-    "image": "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Tennis_racket_and_ball.JPG/960px-Tennis_racket_and_ball.JPG",
     "stock": 9
   },
   {
@@ -203,7 +204,7 @@
     "description": "A versatile volleyball for indoor games, outdoor matches and training.",
     "price": 699,
     "category": "Sports Gear",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Volleyball_ball_-_le_ballon_de_volley-ball_-_%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D8%B1%D8%A9_Esp%C3%A9rance_sportive_de_Tunis_photo2.jpg/960px-Volleyball_ball_-_le_ballon_de_volley-ball_-_%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D8%B1%D8%A9_Esp%C3%A9rance_sportive_de_Tunis_photo2.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Volleyball_ball.jpg",
     "stock": 15
   },
   {
@@ -214,5 +215,149 @@
     "category": "Sports Gear",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Football_Gloves_Cone1.jpg/960px-Football_Gloves_Cone1.jpg",
     "stock": 25
+  },
+  {
+    "id": 25,
+    "name": "Hex Dumbbells 5kg Pair",
+    "description": "A pair of fixed-weight hex dumbbells for everyday strength training.",
+    "price": 1299,
+    "category": "Gym Equipment",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Colorful_dumbbells_of_various_sizes.jpg/960px-Colorful_dumbbells_of_various_sizes.jpg",
+    "stock": 16
+  },
+  {
+    "id": 26,
+    "name": "Rubber Coated Dumbbells 10kg Pair",
+    "description": "Rubber-coated dumbbells for controlled lifting and home workouts.",
+    "price": 2299,
+    "category": "Gym Equipment",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Colorful_pile_of_dumbbells_at_the_gym.jpg/960px-Colorful_pile_of_dumbbells_at_the_gym.jpg",
+    "stock": 10
+  },
+  {
+    "id": 27,
+    "name": "Competition Kettlebell 12kg",
+    "description": "A 12kg kettlebell for swings, squats and full-body conditioning.",
+    "price": 1899,
+    "category": "Gym Equipment",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/12_KG_kettlebell_at_Results_Gym.jpg/960px-12_KG_kettlebell_at_Results_Gym.jpg",
+    "stock": 9
+  },
+  {
+    "id": 28,
+    "name": "Olympic Barbell 7ft",
+    "description": "A full-length training bar for compound lifts and strength routines.",
+    "price": 4999,
+    "category": "Gym Equipment",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Life_Fitness%2C_Barbell%2C_Spain%2C_2016.JPG/960px-Life_Fitness%2C_Barbell%2C_Spain%2C_2016.JPG",
+    "stock": 6
+  },
+  {
+    "id": 29,
+    "name": "Fabric Resistance Bands",
+    "description": "Comfortable fabric resistance bands for lower-body workouts and activation.",
+    "price": 699,
+    "category": "Fitness Accessories",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Woman_exercising_with_resistance_band_in_a_gym_setting.jpg/960px-Woman_exercising_with_resistance_band_in_a_gym_setting.jpg",
+    "stock": 22
+  },
+  {
+    "id": 30,
+    "name": "Heavy Duty Resistance Tubes",
+    "description": "Resistance tubes with handles for upper-body strength and mobility exercises.",
+    "price": 799,
+    "category": "Fitness Accessories",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Resistance_tube.jpg/960px-Resistance_tube.jpg",
+    "stock": 18
+  },
+  {
+    "id": 31,
+    "name": "Insulated Steel Water Bottle",
+    "description": "A reusable steel bottle designed to keep drinks at a comfortable temperature.",
+    "price": 799,
+    "category": "Fitness Accessories",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Stainless_Steel_Water_Bottle.jpg/960px-Stainless_Steel_Water_Bottle.jpg",
+    "stock": 24
+  },
+  {
+    "id": 32,
+    "name": "Wrist Support Gym Gloves",
+    "description": "Training gloves with wrist support for a secure grip during lifting.",
+    "price": 699,
+    "category": "Fitness Accessories",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2026-09-16_Gymbeam-Trainingshandschuhe_HOF4899_RAW-Export.png/960px-2026-09-16_Gymbeam-Trainingshandschuhe_HOF4899_RAW-Export.png",
+    "stock": 14
+  },
+  {
+    "id": 33,
+    "name": "Extra Thick Yoga Mat",
+    "description": "An extra-cushioned yoga mat for stretching, Pilates and floor exercises.",
+    "price": 1299,
+    "category": "Yoga & Recovery",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Yoga_mats.png/960px-Yoga_mats.png",
+    "stock": 12
+  },
+  {
+    "id": 34,
+    "name": "Travel Yoga Mat",
+    "description": "A lightweight, foldable mat for yoga and workouts while travelling.",
+    "price": 999,
+    "category": "Yoga & Recovery",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Yoga_mat_strap.jpg/960px-Yoga_mat_strap.jpg",
+    "stock": 17
+  },
+  {
+    "id": 35,
+    "name": "Compact Massage Gun",
+    "description": "A portable massage device for targeted post-workout muscle recovery.",
+    "price": 1999,
+    "category": "Yoga & Recovery",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Physion_Massage_Gun.jpg",
+    "stock": 7
+  },
+  {
+    "id": 36,
+    "name": "Textured Foam Roller",
+    "description": "A textured foam roller for mobility routines and post-exercise recovery.",
+    "price": 899,
+    "category": "Yoga & Recovery",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Wa%C5%82ek_do_masa%C5%BCu.jpg/960px-Wa%C5%82ek_do_masa%C5%BCu.jpg",
+    "stock": 11
+  },
+  {
+    "id": 37,
+    "name": "Professional Football",
+    "description": "A durable football designed for regular practice and recreational matches.",
+    "price": 1299,
+    "category": "Sports Gear",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Adidas_Finale_19_UEFA_Champions_League_Final_match_ball_at_Adidas%2C_425_Oxford_Street%2C_June_2024.jpg/960px-Adidas_Finale_19_UEFA_Champions_League_Final_match_ball_at_Adidas%2C_425_Oxford_Street%2C_June_2024.jpg",
+    "stock": 13
+  },
+  {
+    "id": 38,
+    "name": "Training Basketball",
+    "description": "A grippy basketball for shooting practice, drills and outdoor games.",
+    "price": 1199,
+    "category": "Sports Gear",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Spalding_basketball.jpg/960px-Spalding_basketball.jpg",
+    "stock": 10
+  },
+  {
+    "id": 39,
+    "name": "Badminton Racket Set",
+    "description": "A recreational badminton set with two rackets for friendly matches.",
+    "price": 1699,
+    "category": "Sports Gear",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Rachet%C4%83_de_badminton_%C5%9Fi_flutura%C5%9F.jpg/960px-Rachet%C4%83_de_badminton_%C5%9Fi_flutura%C5%9F.jpg",
+    "stock": 8
+  },
+  {
+    "id": 40,
+    "name": "Professional Volleyball",
+    "description": "A volleyball for training sessions, indoor games and recreational matches.",
+    "price": 999,
+    "category": "Sports Gear",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mikasa_VLS300_official_beach_volleyball.jpg/960px-Mikasa_VLS300_official_beach_volleyball.jpg",
+    "stock": 12
   }
 ]

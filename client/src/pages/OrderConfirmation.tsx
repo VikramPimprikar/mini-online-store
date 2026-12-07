@@ -1,4 +1,3 @@
-
 import { Link, Navigate } from "react-router-dom";
 
 type Order = {

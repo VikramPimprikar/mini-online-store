@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { useCart } from "../CartContext";
 import ProductImage from "../components/ProductImage";

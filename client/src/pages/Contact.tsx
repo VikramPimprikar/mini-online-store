@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import type { FormEvent } from "react";
 
@@ -106,7 +105,7 @@ function Contact() {
 
           {submitted && (
             <p className="text-green-700 mt-2" role="status">
-              Demo submission successful. No email has been sent.
+              Thank you for contacting us! Your message has been submitted successfully.
             </p>
           )}
         </form>

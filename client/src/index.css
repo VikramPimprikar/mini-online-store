@@ -78,3 +78,22 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Feature card slider */
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slide {
+  width: max-content;
+  animation: slide 20s linear infinite;
+}
+
+.animate-slide:hover {
+  animation-play-state: paused;
+}
