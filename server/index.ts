@@ -23,12 +23,24 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 // Only these frontends may call the API:
-// - the deployed site from CLIENT_URL (e.g. https://mini-online-store-chi.vercel.app)
-// - the local Vite dev server
-// Trailing slashes are removed because browsers send the origin without one.
-const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173"]
-  .filter((origin): origin is string => Boolean(origin))
-  .map((origin) => origin.trim().replace(/\/+$/, ""));
+// - the production Vercel site and the local Vite dev server (always allowed)
+// - any extra origins in CLIENT_URL, comma-separated
+//   (e.g. "https://mini-online-store-fss5.vercel.app,https://my-preview.vercel.app")
+// Quotes and trailing slashes are removed because browsers send the bare origin.
+const defaultOrigins = [
+  "https://mini-online-store-fss5.vercel.app",
+  "http://localhost:5173",
+];
+
+const allowedOrigins = [
+  ...new Set(
+    [...defaultOrigins, ...(process.env.CLIENT_URL ?? "").split(",")]
+      .map((origin) => origin.trim().replace(/^["']|["']$/g, "").replace(/\/+$/, ""))
+      .filter(Boolean)
+  ),
+];
+
+console.log("CORS allowed origins:", allowedOrigins.join(", "));
 
 app.use(
   cors({
