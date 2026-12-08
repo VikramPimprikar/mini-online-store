@@ -13,7 +13,8 @@ function Home() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getProducts().then(data => setProducts(data.slice(0, 4)))
+    getProducts()
+      .then(data => setProducts(data.slice(0, 4)))
       .catch(() => setError("Unable to load products."))
       .finally(() => setLoading(false));
   }, []);
@@ -63,7 +64,10 @@ function Home() {
           <p className="mt-2 text-gray-500">Find gear for your next move.</p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <GymEquipment /><FitnessAccessories /><YogaRecovery /><SportsGear />
+          <GymEquipment />
+          <FitnessAccessories />
+          <YogaRecovery />
+          <SportsGear />
         </div>
       </section>
 
@@ -72,16 +76,23 @@ function Home() {
           <h2 className="text-3xl font-black">Featured Gear</h2>
           <Link to="/products" className="font-bold text-lime-700">View All →</Link>
         </div>
+
         {loading ? <p>Loading products...</p> : error ? <p role="alert">{error}</p> :
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map(p => <Link key={p.id} to={`/products/${p.id}`}
-              className="overflow-hidden rounded-xl border bg-white hover:shadow-lg">
-              <img src={p.image} alt={p.name} loading="lazy" className="h-48 w-full object-cover" />
-              <div className="p-4"><p className="text-sm text-gray-500">{p.category}</p>
-                <h3 className="font-bold">{p.name}</h3>
-                <p className="mt-2 font-bold text-lime-700">₹{p.price.toLocaleString("en-IN")}</p>
-              </div>
-            </Link>)}
+            {products.map(p => (
+              <Link key={p.id} to={`/products/${p.id}`}
+                className="overflow-hidden rounded-xl border bg-white hover:shadow-lg">
+                <img src={p.image} alt={p.name} loading="lazy"
+                  className="h-48 w-full object-cover" />
+                <div className="p-4">
+                  <p className="text-sm text-gray-500">{p.category}</p>
+                  <h3 className="font-bold">{p.name}</h3>
+                  <p className="mt-2 font-bold text-lime-700">
+                    ₹{p.price.toLocaleString("en-IN")}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>}
       </section>
 
