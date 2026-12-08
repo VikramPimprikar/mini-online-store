@@ -3,7 +3,6 @@ import { CartProvider } from "./CartContext";
 import { WishlistProvider } from "./WishlistContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
@@ -25,7 +24,6 @@ function App() {
       <CartProvider>
         <BrowserRouter>
           <Navbar />
-
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
@@ -36,18 +34,15 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/wishlist" element={<Wishlist />} />
 
+            <Route path="/cart" element={<Cart />} />
+
             <Route element={<ProtectedRoute />}>
               <Route path="/profile" element={<Profile />} />
-              <Route path="/cart" element={<Cart />} />
               <Route path="/checkout" element={<Checkout />} />
-              <Route
-                path="/order-confirmation"
-                element={<OrderConfirmation />}
-              />
+              <Route path="/order-confirmation" element={<OrderConfirmation />} />
               <Route path="/my-orders" element={<MyOrders />} />
             </Route>
           </Routes>
-
           <Footer />
         </BrowserRouter>
       </CartProvider>
